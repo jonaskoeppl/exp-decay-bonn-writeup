@@ -2,6 +2,7 @@
 \usepackage[margin=25mm]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage{mathtools}
 \usepackage{tikz,float}
 \usepackage{caption}
 \captionsetup[figure]{font=footnotesize}
@@ -17,6 +18,7 @@
 \newcommand{\Prb}{\mathbb P}
 \newcommand{\Var}{\operatorname{Var}}
 \newcommand{\Cov}{\operatorname{Cov}}
+\DeclareMathOperator{\Tr}{Tr}
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\R}{\mathbb R}
 \newcommand{\sphere}{\mathbb S}
@@ -27,6 +29,12 @@
 \newcommand{\cA}{\mathcal A}
 \newcommand{\HS}{\mathrm{HS}}
 
+\newcounter{namedcondition}
+\newcommand{\conditem}[1]{%
+  \item[(#1)]%
+  \renewcommand{\thenamedcondition}{#1}%
+  \refstepcounter{namedcondition}\label{cond:#1}%
+}
 \author{}
 \title{Exponential decay of correlations in the planar $O(n)$ model}
 
@@ -35,6 +43,444 @@
 %\setcounter{tocdepth}{1}
 %\tableofcontents
 
+
+\begin{equation}\label{eq1}
+    \Delta
+    =\mathrm{h_{R}}-\mathrm{h_{LR}}
+    =\Var(\mathrm{j}_\omega[A])
+    +\E[D_\omega(A,A)]  \longrightarrow \Delta \geq \begin{cases}
+        \Var(\mathrm{j}_\omega[A])\\
+        \E[D_\omega(A,A)] 
+    \end{cases}
+\end{equation}
+
+ 
+\section{Construction of the Rotations}
+
+We have shown at the end of the previous sections that the current average over the boxes (with fixed boundary conditions $\omega$) $\mathrm{j}_{\omega}(A)$ has a controllable transformation law when the boundary spins are rotated to $g \triangleright \omega$ when $g$ is a slowly varying/long wave-length rotation field:
+
+\[
+\begin{aligned}
+\mathrm{j}_{g \triangleright \omega}[A]
+&\overset{O(\frac{1}{L})}{\simeq}  \mathrm{j}_\omega[g^{-1}Ag]
+-\frac{1}{2L^2}\sum_c
+\operatorname{Tr}_{\mathfrak{so}(N)}\!\left(
+(g^{-1}Ag)_c\cdot H_c^\omega(g^{-1}dg)_c
+\right)\\
+\end{aligned}
+\]
+
+Introducing the (semi)positive definite matrix $M^{\omega}_c \doteq \mathrm{h_{R}}\mathbf{1}_c - H^{\omega}_c$ and its associated scalar product:
+%\footnote{By a characterization of the spectrum of self-adjoint operators, $\mathrm{h_{R}}$ corresponds to the maximal eigenvalue of $H^{\omega}_c$, therefore the matrix $M^{\omega}_c$ is non-negative.} 
+
+\[D_\omega(U,V)
+\doteq -\frac{1}{2L^2}\sum_c
+\operatorname{Tr}\!\left(U_c\cdot M^{\omega}_cV_c\right),\]
+
+we can write (using also ciclicity of the trace):
+
+\begin{equation}\label{transfolaw}
+    \mathrm{j}_{g \triangleright \omega}[A]= \,\mathrm{j}_\omega[g^{-1}Ag]
+-\frac{\mathrm{h_{R}}}{2L^2}\sum_c
+\operatorname{Tr}_{\mathfrak{so}(N)}\!\left(
+A_c\cdot(dg\,g^{-1})_c
+\right) - D_{\omega}(g^{-1} A g, g^{-1} dg)
+\end{equation}
+
+
+The goal of this section is to establish a quantitative
+decrease of the stiffness across scales.
+Our strategy is to construct two rotation fields $g_\pm$
+for which we can obtain complementary upper and lower bounds
+on the difference of the rotated currents
+\[
+    \mathrm{j}_{g_+\triangleright\omega}[A]
+    -\mathrm{j}_{g_-\triangleright\omega}[A].
+\]
+The key observation is that it suffices to establish
+these bounds in probability. Indeed, provided that the
+probabilities of the two corresponding events sum to more
+than one, there exists a configuration $\omega$ for which
+both bounds hold simultaneously. Comparing them then yields
+a deterministic inequality relating $\mathrm{h_R}$ to
+$\Delta=\mathrm{h_R}-\mathrm{h_{LR}}$.\\
+
+To this end, for $N\geq3$, we construct a pair of smooth
+rotation fields $g_\pm\colon[0,1]^2\to\SO(N)$ satisfying
+the following properties.\footnote{For simplicity, we present
+the construction only for $N=3$.}
+
+\begin{itemize}
+  \conditem{CS}
+Both rotation fields coincide with the identity in a
+neighbourhood of the boundary of the unit square, thereby
+preserving the prescribed boundary conditions, i.e.,
+\[
+    (g_\pm\sigma)_x=\sigma_x=\tau_x
+    \qquad \text{for all } x\in\partial\Lambda_{LR}.
+\]
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.25\textwidth]{CS-lattice-bw.pdf}
+    \caption{Condition~\eqref{cond:CS} ensures that the prescribed
+    boundary spins are preserved, i.e.,
+    $(g_\pm\sigma)_x=\sigma_x=\tau_x$ for every
+    $x\in\partial\Lambda_{LR}$.}
+    \label{fig:CS}
+\end{figure}
+\conditem{REG}
+The rotation fields satisfy
+\[
+    \max_{s\in\{+,-\}}
+    \|g_s\|_{C^2([0,1]^2)}
+    \leq C,
+\]
+where $C$ is independent of the scales $R$ and $L$,
+the boundary conditions $\tau$, the coupling constants and the choice of the unit test field $A$.
+\conditem{CM}
+    There exist constants $C_\beta<\infty$ and $\gamma>0$
+    such that, for every measurable event $E$,
+    \[
+        \mathbb{P}(g_\pm\omega\in E)
+        \leq C_\beta\,\mathbb{P}(\omega\in E)^\gamma.
+    \]
+
+    \conditem{DB}
+The expected stiffness deficit associated with the
+rotation fields is uniformly bounded, namely
+\[
+    \E\left[
+        D_\omega\big(
+            g_\pm^{-1}dg_\pm,
+            g_\pm^{-1}dg_\pm
+        \big)
+    \right]\leq C_\beta,
+\]
+where $C_\beta$ is independent of $R$ and $L$.
+
+    \conditem{AR}
+    The two rotation fields have opposite angular responses,
+    uniformly bounded away from zero:
+    \[
+        \frac12\int_{(0,1)^2}
+        \operatorname{Tr}\!\left(
+            A\cdot g_\pm\,dg_\pm^{-1}
+        \right)\,d^2x
+        =\pm\kappa_A,
+        \qquad \kappa_A\geq c>0.
+    \]
+
+    \conditem{SC}
+    The difference of the rotated currents satisfies:
+    \[
+        \mathbb{P}\!\left(
+            j_\omega[g_+^{-1}Ag_+]
+            -j_\omega[g_-^{-1}Ag_-]
+            \geq 0
+        \right)\geq\frac12.
+    \]
+\end{itemize}
+
+\begin{remark}
+\leavevmode
+\begin{enumerate}
+
+\item \textbf{Upper bound on the difference of the rotated currents.} An immediate consequence of condition~\eqref{cond:CM}
+is an upper bound on the difference of the rotated currents, independent of the specific choice of the rotation fields. More precisely:
+
+\begin{equation}
+    \Prb\left(
+        \left|
+        \mathrm{j}_{g_+\triangleright\omega}[A]
+        -\mathrm{j}_{g_-\triangleright\omega}[A]
+        \right|
+        \leq C'_\beta\sqrt{\Delta}
+    \right)>\frac34.
+    \tag{UB}\label{eq:UB}
+\end{equation}
+
+\begin{proof}
+
+For any $K>1$, let us consider the event:
+\[
+    E_{K, \Delta}\doteq
+    \left\{
+        \omega:
+        |\mathrm{j}_\omega[A]-\bar{\mathrm{j}}|
+        >\sqrt{K\Delta}
+    \right\} \quad \mathrm{where}\,\,\ \bar{\mathrm{j}}\doteq\E[\mathrm{j}_\omega[A]]
+\]
+
+whose probability can be controlled by Chebyshev's inequality:
+\[
+    \Prb(\omega\in E_{K, \Delta})
+    \leq \begin{cases}
+\frac{\Var(\mathrm{j}_\omega[A])}{K\Delta} \,\,\,\,&\Delta \neq 0\\
+\,\,\,\,\,\,\,\,\,0  &\Delta=0
+    \end{cases} \,\,\,\,   
+    \overset{\eqref{eq1}}{\leq}\frac1K.
+\]
+
+Therefore:
+\[
+\begin{aligned}
+    \Prb\left(
+        |\mathrm{j}_{g_\pm\triangleright\omega}[A]
+        -\bar{\mathrm{j}}|>\sqrt{K\Delta}
+    \right)=\Prb(g_\pm\triangleright\omega\in E_K)\overset{\eqref{cond:CM}}{\leq} C_\beta\Prb(\omega\in E_K)^\gamma
+    \leq C_\beta K^{-\gamma}.
+\end{aligned}
+\]
+Notice that both rotated currents are thus concentrated
+around the mean of the original current.
+Hence, by the triangle inequality and the union bound,
+\[
+\begin{aligned}
+    &\Prb\left(
+        \left|
+        \mathrm{j}_{g_+\triangleright\omega}[A]
+        -\mathrm{j}_{g_-\triangleright\omega}[A]
+        \right|>2\sqrt{K\Delta}
+    \right)\leq
+    \sum_{s\in\{+,-\}}
+    \Prb\left(
+        \left|
+        \mathrm{j}_{g_s\triangleright\omega}[A]
+        -\bar{\mathrm{j}}
+        \right|>\sqrt{K\Delta}
+    \right)\leq 2C_\beta K^{-\gamma}.
+\end{aligned}
+\]
+Choosing $K>(8C_\beta)^{1/\gamma}$ and setting
+$C'_\beta\doteq 2\sqrt{K}$, we conclude \eqref{eq:UB}.
+\end{proof}
+    \item \textbf{Why the argument fails for $N=2$.}
+    The obstruction lies in condition~\eqref{cond:AR}.
+    Indeed, any smooth rotation field taking values in
+    $\mathrm{SO}(2)$ and satisfying \eqref{cond:CS}
+    can be written as
+    \[
+        g(z)=\exp(\theta(z)J), \qquad
+        J=\begin{pmatrix}
+            0 & -1\\
+            1 & 0
+        \end{pmatrix},
+    \]
+    with $\theta\in C_c^\infty((0,1)^2)$.
+    Since $\mathrm{SO}(2)$ is abelian,
+    \[
+        g\,dg^{-1}=-J\,d\theta.
+    \]
+    Writing $A_\mu=a_\mu J$, we obtain
+    \[
+        \frac12\int_{(0,1)^2}
+        \operatorname{Tr}(A\cdot g\,dg^{-1})\,d^2 x
+        =
+        \sum_{\mu=1}^2 a_\mu
+        \int_{(0,1)^2}\partial_\mu\theta\,d^2 x
+        =0,
+    \]
+    by compact support. 
+
+    \item \textbf{Why \eqref{cond:SC} is not a restriction.}
+    As we shall see, for every pair of rotation fields
+    $g_\pm$ constructed below, one can find another pair
+    $\widetilde g_\pm$ satisfying the same conditions
+    \eqref{cond:CS}, \eqref{cond:CM} and \eqref{cond:AR},
+    while reversing the sign of the current difference
+    pointwise in $\omega$. Consequently, at least one of
+    the two pairs satisfies \eqref{cond:SC}.
+    We emphasize that this choice is made before sampling
+    the configuration $\omega$.
+
+\end{enumerate}
+\end{remark}
+
+We now establish the complementary lower bound on the
+difference of the rotated currents. Unlike the upper
+bound~\eqref{eq:UB}, this estimate relies crucially on the noncommutativity of $\SO(N)$, through
+conditions~\eqref{cond:AR} and~\eqref{cond:SC}.
+
+\begin{lemma}[Lower bound on the difference of the rotated currents]
+    \label{lem:current-lower-bound}
+    Let $g_\pm$ be two rotation fields satisfying
+    conditions~\eqref{cond:CS}--\eqref{cond:SC}.
+    Then, for every $R$ and all sufficiently large $L$,
+    \begin{equation}
+    \begin{aligned}
+        \Prb\Big(
+            \mathrm{j}_{g_+\triangleright\omega}[A]
+            -\mathrm{j}_{g_-\triangleright\omega}[A]
+            \geq
+            2\kappa_A\mathrm{h_{R}}
+            -C_\beta\sqrt{\Delta}
+            -C_{\beta,R}L^{-1/2}
+        \Big)>\frac14,
+    \end{aligned}
+    \tag{LB}\label{eq:LB}
+    \end{equation}
+    where $C_\beta$ is independent of both $R$ and $L$.
+\end{lemma}
+
+
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+    \item \textbf{Step 1. Decomposition of the difference of the rotated currents.} Replacing the Riemann sum by the corresponding integral in \eqref{transfolaw}, we obtain:
+    \[\begin{aligned}\frac{\mathrm{h_{R}}}{2L^2}\sum_c
+\operatorname{Tr}_{\mathfrak{so}(N)}\!\left(
+A_c\cdot(dg_{\pm} g_{\pm}^{-1})_c
+\right) &\overset{\eqref{cond:REG}}{=}  \frac{\mathrm{h_{R}}}{2}\int_{(0,1)^2}
+        \operatorname{Tr}\!\left(
+            A\cdot g_\pm\,dg_\pm^{-1}
+        \right)\,d^2x + O_{\beta,R}(L^{-1})\\
+        &\,\,\overset{\eqref{cond:AR}}{=}\pm \mathrm{h_{R}}\kappa_A+O_{\beta,R}(L^{-1}).
+        \end{aligned}\]
+
+Subtracting the two identities yields:
+\begin{equation}\label{eq:current-difference}
+\begin{aligned}
+    &\mathrm{j}_{g_+\triangleright\omega}[A]
+    -\mathrm{j}_{g_-\triangleright\omega}[A]
+    \overset{O_{\beta,R}(L^{-1})}{=}
+    2\kappa_A\mathrm{h_R}+
+    \underbracket{
+        \sum_{\alpha=\pm}\alpha\,
+        \mathrm{j}_\omega[g_\alpha^{-1}Ag_\alpha]
+    }_{\text{Error 1} \overset{\eqref{cond:SC}}{\geq} 0}
+    -
+    \underbracket{
+        \sum_{\alpha=\pm}\alpha\,
+        D_\omega(g_\alpha^{-1}Ag_\alpha,
+        g_\alpha^{-1}dg_\alpha)
+    }_{\text{Error 2}}.
+\end{aligned}
+\end{equation}
+The two error terms are controlled by different mechanisms.
+Condition~\eqref{cond:SC} ensures that the first term
+is nonnegative with probability at least $1/2$.
+It therefore remains to control the absolute value
+of the second term with sufficiently high probability:
+
+\begin{equation}\label{ineq}
+    \begin{aligned} \bigg|\sum_{\alpha=\pm}\alpha\,
+        D_\omega(g_\alpha^{-1}Ag_\alpha,
+        g_\alpha^{-1}dg_\alpha) \bigg| &\leq \sum_{\alpha = \pm} | D_\omega(g_\alpha^{-1}Ag_\alpha,
+        g_\alpha^{-1}dg_\alpha)| \\
+        &\overset{\mathrm{CS}}{\leq} \sum_{\alpha = \pm} | D_\omega(g_\alpha^{-1}Ag_\alpha,g_\alpha^{-1}Ag_\alpha)|^{\frac{1}{2}} |D_{\omega}(g_{\alpha}^{-1} dg_{\alpha},
+        g_\alpha^{-1}dg_\alpha)|^{\frac{1}{2}} 
+        \end{aligned}
+\end{equation}
+
+
+\item \textbf{Step 2. Control of Error 2.} Exploiting the same idea used to prove the upper-bound we get:
+\[
+\begin{aligned}
+    \Prb\big(
+        D_{g_\pm\triangleright\omega}(A,A)>K\Delta
+    \big)
+    &\overset{\eqref{cond:CM}}{\leq} C_\beta \Prb\big(D_\omega(A,A)>K\Delta\big)^\gamma\overset{\mathrm{Markov}}{\leq} C_\beta K^{-\gamma}.
+\end{aligned}
+\]
+
+and:
+
+\[
+    \Prb\left(
+        D_\omega(g_\pm^{-1}dg_\pm,g_\pm^{-1}dg_\pm)>K
+    \right)
+    \overset{\substack{\mathrm{Markov}\\+\\ \eqref{cond:DB}}}{\leq}\frac{C_\beta}{K}.
+\]
+
+Notice that the first inequality controls the defect associated with the rotated boundary conditions, whereas the estimate of Error~2 requires control of the defect associated with the rotated test field. The two quantities are however related by the transformation law for the Hessian,
+\begin{equation}\label{transfoD}
+      D_\omega(g_\pm^{-1}Ag_\pm,g_\pm^{-1}Ag_\pm)
+    =
+    D_{g_\pm\triangleright\omega}(A,A)
+ +O_{\beta,R}(L^{-1}).
+\end{equation}
+  
+ As a consequence of the above stated inequalities, the event (given by the intersection on the complementary):
+\[
+\begin{aligned}
+    \mathcal G_K\doteq
+    \bigcap_{s\in\{+,-\}}
+    \Big(
+        &\left\{
+            D_{g_s\triangleright\omega}(A,A)
+            \leq K\Delta
+        \right\}\cap
+        \left\{
+            D_\omega(g_s^{-1}dg_s,g_s^{-1}dg_s)
+            \leq K
+        \right\}
+    \Big)
+\end{aligned}
+\]
+
+has a "good probability" to be true:
+
+\[
+    \Prb(\mathcal G_K)
+    \geq 1-2C_\beta(K^{-\gamma}+K^{-1}) \overset{K \gg 1}{>} \frac{3}{4}
+\]
+
+
+On such event, we have the following bound:
+\begin{equation}\label{eq:mixed-defect-bound}
+\begin{aligned}
+    \eqref{ineq}& \overset{\substack{\eqref{transfoD}\\
+    \omega\in\mathcal G_K}}{\leq} \sum_{\alpha = \pm}
+    \sqrt{
+        \left(
+            D_{g_\alpha\triangleright\omega}(A,A)
+            +\frac{C_{\beta,R}}{L}
+        \right)K
+    }\leq2
+    \sqrt{
+        \left(K\Delta+\frac{C_{\beta,R}}{L}\right)K
+    }\leq2
+    K\sqrt{\Delta}
+    +2\sqrt{\frac{KC_{\beta,R}}{L}}.
+\end{aligned}
+\end{equation}
+\item \textbf{Step 3. Lower bound.} Consider the event
+\[
+    \mathcal S\doteq
+    \left\{
+        \mathrm{j}_\omega[g_+^{-1}Ag_+]
+        -\mathrm{j}_\omega[g_-^{-1}Ag_-]
+        \geq0
+    \right\}.
+\]
+By condition~\eqref{cond:SC},
+$\Prb(\mathcal S)\geq1/2$, and hence
+\[
+    \Prb(\mathcal G_K\cap\mathcal S)
+    \geq
+    \Prb(\mathcal G_K)+\Prb(\mathcal S)-1
+    >\frac14.
+\]
+On $\mathcal G_K\cap\mathcal S$, combining
+\eqref{eq:current-difference} and
+\eqref{eq:mixed-defect-bound}, we conclude that
+\[
+\begin{aligned}
+    \mathrm{j}_{g_+\triangleright\omega}[A]
+    -\mathrm{j}_{g_-\triangleright\omega}[A]\geq
+    2\kappa_A\mathrm{h_{R}}
+    -C_\beta\sqrt{\Delta}
+    -C_{\beta,R}L^{-1/2}.
+\end{aligned}
+\]
+This proves~\eqref{eq:LB}.
+\end{enumerate}
+
+  
+
+
+\end{proof}
 
 
 \end{document}
